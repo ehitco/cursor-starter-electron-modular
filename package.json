@@ -1,6 +1,7 @@
 {
   "name": "cursor-starter-electron-modular",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "pnpm --filter @modular/desktop dev",
     "build": "turbo run build",

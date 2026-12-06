@@ -85,3 +85,7 @@ fork 或 template 出新项目时，建议修改：
 - `packages/shared` 中的应用显示名等业务常量  
 - `docs/vibe-ui.md` 中的产品气质与布局说明  
 - `AGENTS.md` 中的项目名与里程碑说明  
+
+## 许可证
+
+本项目以 [MIT](LICENSE) 协议开源。
