@@ -1,0 +1,24 @@
+---
+description: Electron 模块化单体 — 栈与目录（初始模板）
+alwaysApply: true
+---
+
+# 项目约束（modular）
+
+## 架构
+
+新能力只放在 **`renderer/features/<name>/`**，在 `renderer/app` 注册路由与导航。
+
+**禁止**在本仓库引入或建议：`plugins/`、`packages/plugin-sdk`、Plugin Host、插件 manifest、Module Federation。
+
+## 技术栈
+
+Electron · electron-vite 6 · Vite 8 · React 19 · shadcn (Radix) · Tailwind v4 · Zustand · pnpm · Vitest · zod IPC。
+
+## 必读
+
+`docs/architecture.md`、`docs/vibe-ui.md`。
+
+## 原则
+
+小步 diff；先 IPC 契约再 UI；M0–M2 默认纯本地桌面。

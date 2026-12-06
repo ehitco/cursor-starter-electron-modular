@@ -1,0 +1,12 @@
+---
+description: Renderer UI — shadcn 与语义 token
+globs: apps/desktop/**/renderer/**/*.{tsx,ts}
+alwaysApply: false
+---
+
+# UI（renderer）
+
+- 用 `components/ui` 或 `ui-design-system`；缺块用 shadcn MCP。
+- Tailwind 语义 token；禁止随意硬编码 hex。
+- 遵循 `docs/vibe-ui.md`。
+- Zustand 按 feature 切片；禁止在 renderer 使用 Node/Electron。

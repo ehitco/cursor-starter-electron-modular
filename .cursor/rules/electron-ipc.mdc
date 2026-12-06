@@ -1,0 +1,13 @@
+---
+description: IPC — zod 契约与窄 preload
+globs: "{apps/desktop/**/main/**,apps/desktop/**/preload/**,packages/ipc-contract/**}"
+alwaysApply: false
+---
+
+# IPC
+
+1. `ipc-contract` 定义 channel + zod
+2. `main` 注册 handler
+3. `preload` 仅 contextBridge 具名方法
+
+禁止暴露裸 `ipcRenderer`。新 channel 加 Vitest 合法/非法 payload。生产无 source map。

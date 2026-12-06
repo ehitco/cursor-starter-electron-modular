@@ -1,0 +1,9 @@
+---
+description: NestJS services/api 分层（若仓库含服务端）
+globs: services/api/**/*
+alwaysApply: false
+---
+
+# Nest API
+
+Controller 薄，禁止 Controller 调 Prisma。Service + DTO + ValidationPipe whitelist。配置 zod 校验。禁止生产 db push。

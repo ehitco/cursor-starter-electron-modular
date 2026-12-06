@@ -1,0 +1,13 @@
+---
+description: 功能模块目录与注册
+globs: apps/desktop/**/renderer/features/**/*
+alwaysApply: false
+---
+
+# Feature 模块
+
+`features/<name>/`：`index.ts`（routes/nav）、`pages/`、`hooks/`、可选 `store.ts`、`README.md`（IPC 列表）。
+
+在 `renderer/app/routes` 注册。Feature 间不互引 UI；共享 → `renderer/lib` 或 `packages/shared`。
+
+数据在 main/SQLite，renderer 只走 IPC。
