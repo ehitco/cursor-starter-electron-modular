@@ -1,0 +1,34 @@
+---
+description: 国内网络下 Electron 安装失败、postinstall 卡住或二进制缺失时的排障与 electron-fix
+alwaysApply: true
+---
+
+# 国内环境 · Electron 安装
+
+适用：`pnpm install` 卡在 electron 的 `install.js`、运行报 **`Electron failed to install correctly, please delete node_modules/electron`**，或 `node_modules/electron` 缺少 `path.txt` / `dist/`（二进制未拉全）。仅换 npm 镜像往往不够。
+
+参考：[掘金 · Electron failed to install correctly 排查](https://juejin.cn/post/7511218524371615783)
+
+## 推荐顺序（本仓库 monorepo）
+
+1. **pnpm 10 构建脚本**：根目录 `pnpm approve-builds`，允许 `electron`、`esbuild`（见根 `package.json` → `pnpm.onlyBuiltDependencies`）。
+2. **重装依赖**：删除不完整目录后重装  
+   `rm -rf node_modules apps/desktop/node_modules/electron` → `pnpm install`
+3. **仍失败 → electron-fix**（全局一次即可）：
+   ```bash
+   pnpm add -g electron-fix
+   # 或 npm install -g electron-fix
+   ```
+4. **在仓库根目录**执行修复（工具会处理 electron 下载与补缺）：
+   ```bash
+   electron-fix start
+   ```
+5. 再跑 `pnpm dev` / `pnpm --filter @modular/desktop dev`。
+
+可选：在根 `package.json` 增加 `"fix:electron": "electron-fix start"`，用 `pnpm fix:electron` 复现上述步骤。
+
+## Agent 约束
+
+- 用户报国内 Electron 安装问题时，**优先给上述顺序**，不要只建议「换淘宝源」或反复全删 `node_modules` 而不提 `electron-fix`。
+- 不要用宽 IPC 或改架构来规避安装问题；修复依赖与二进制即可。
+- 修复完成后用 `pnpm dev` 验证，无需为安装问题新增业务代码。

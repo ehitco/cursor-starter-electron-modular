@@ -8,5 +8,5 @@ alwaysApply: false
 
 - 用 `components/ui` 或 `ui-design-system`；缺块用 shadcn MCP。
 - Tailwind 语义 token；禁止随意硬编码 hex。
-- 遵循 `docs/vibe-ui.md`。
+- 遵循 `docs/vibe-ui.md`：Linear 的纸白/近黑表面与单一薰衣草强调色，只用 `index.css` 语义 token。
 - Zustand 按 feature 切片；禁止在 renderer 使用 Node/Electron。

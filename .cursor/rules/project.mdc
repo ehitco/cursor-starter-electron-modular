@@ -19,6 +19,8 @@ Electron · electron-vite 6 · Vite 8 · React 19 · shadcn (Radix) · Tailwind 
 
 `docs/architecture.md`、`docs/vibe-ui.md`。
 
+国内 `pnpm install` / Electron 二进制安装失败：见 `.cursor/rules/electron-install-cn.mdc`（含 **electron-fix**）。
+
 ## 原则
 
 小步 diff；先 IPC 契约再 UI；M0–M2 默认纯本地桌面。

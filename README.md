@@ -7,7 +7,7 @@
 - Node.js ≥ 22  
 - pnpm ≥ 10（仓库根目录已声明 `packageManager`）
 
-首次安装后若 Electron 未就绪，可执行 `pnpm approve-builds` 并允许 `electron`、`esbuild` 的构建脚本。
+首次安装后若 Electron 未就绪：先 `pnpm approve-builds` 允许 `electron`、`esbuild`；仍报错（如缺少 `electron/dist`）时按 [.cursor/rules/electron-install-cn.mdc](.cursor/rules/electron-install-cn.mdc) 使用 **electron-fix**（可参考 [掘金排查说明](https://juejin.cn/post/7511218524371615783)）。
 
 ## 快速开始
 
